@@ -1,471 +1,634 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Happy Birthday Toto Val 💕</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday Toto Val 💗</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <!-- Font for typed message and greeting -->
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
 
-<style>
-  :root{
-    --bg:#0b1020;
-    --accent:#ff6b81;
-    --soft:#ffdfe6;
-  }
+  <style>
+    :root {
+      --bg: #0b1020;
+      --accent: #ff6b81;
+      --soft: #ffdfe6;
+    }
 
-  html,body{
-    height:100%;
-    margin:0;
-    font-family:'Poppins',system-ui,-apple-system,Segoe UI,Roboto;
-    -webkit-font-smoothing:antialiased;
-    -moz-osx-font-smoothing:grayscale;
-    background:var(--bg);
-  }
+    html, body {
+      height: 100%;
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: #fff;
+      overflow: hidden;
+      position: relative;
+    }
 
-  /* animated gradient background */
-  .bg-gradient{
-    position:fixed;
-    inset:0;
-    background: linear-gradient(120deg,#3b1642 0%, #6a2c6f 30%, #ff7fb3 60%, #ffd1e0 100%);
-    background-size: 200% 200%;
-    animation: gradientShift 20s ease-in-out infinite;
-    filter: blur(18px) saturate(110%);
-    z-index: 0;
-    pointer-events: none;
-    opacity: 0.85;
-  }
-  @keyframes gradientShift{
-    0%{background-position:0% 50%}
-    50%{background-position:100% 50%}
-    100%{background-position:0% 50%}
-  }
+    /* LOADING SCREEN */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #ff9ab0, #d68ac1, #b78ed2);
+      background-size: 200% 200%;
+      animation: gradientBG 10s ease infinite;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      color: #fff;
+    }
+    #countdown {
+      font-size: clamp(48px, 15vw, 120px);
+      font-weight: 700;
+      animation: bounce 1s ease-in-out infinite;
+    }
+    #greetSplash {
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(32px, 8vw, 72px);
+      opacity: 0;
+      margin-top: 20px;
+      transition: opacity 1s ease, transform 1s ease;
+      transform: scale(0.9);
+      text-align: center;
+    }
+    #greetSplash.show {
+      opacity: 1;
+      transform: scale(1);
+    }
 
-  /* subtle vignette overlay */
-  .vignette{
-    position: fixed;
-    inset:0;
-    background: radial-gradient(60% 50% at 50% 30%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.6) 100%);
-    z-index:1;
-    pointer-events:none;
-  }
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-  .stage{
-    position:relative;
-    z-index:2;
-    min-height:100vh;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:32px;
-    box-sizing:border-box;
-  }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-30px); }
+      60% { transform: translateY(-15px); }
+    }
 
-  .card{
-    position:relative;
-    width:100%;
-    max-width:980px;
-    min-height:420px;
-    border-radius:20px;
-    overflow:hidden;
-    box-shadow: 0 12px 60px rgba(0,0,0,0.6);
-    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    backdrop-filter: blur(6px);
-    border: 1px solid rgba(255,255,255,0.04);
-  }
+    /* MAIN CONTENT (hidden until loader ends) */
+    #mainContent {
+      display: none;
+      height: 100%;
+    }
 
-  /* greeting */
-  .greeting{
-    padding:28px 22px 8px;
-    text-align:center;
-    color:var(--soft);
-  }
-  .greeting h1{
-    margin:0;
-    font-family:'Great Vibes',cursive;
-    font-size:clamp(28px,6vw,56px);
-    letter-spacing:0.02em;
-    color:#fff;
-    text-shadow:0 10px 30px rgba(128,40,80,0.15);
-  }
-  .greeting p{
-    margin:6px 0 0;
-    color:rgba(255,223,230,0.95);
-    font-size:clamp(13px,2.2vw,16px);
-  }
+    .bg-gradient {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(120deg, #3b1642 0%, #6a2c6f 30%, #ff7fb3 60%, #ffd1e0 100%);
+      background-size: 200% 200%;
+      animation: gradientBG 20s ease-in-out infinite;
+      filter: blur(18px) saturate(110%);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+    .vignette {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(60% 50% at 50% 30%, rgba(0,0,0,0) 0%, rgba(0,0,0,0.25) 60%, rgba(0,0,0,0.6) 100%);
+      z-index:1;
+      pointer-events: none;
+    }
 
-  /* animated heart field */
-  .hearts, .confetti, .balloons {
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    z-index:3;
-  }
+    .stage {
+      position: relative;
+      z-index: 2;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      box-sizing: border-box;
+    }
 
-  /* drifting hearts created by JS (span elements) */
-  .heart {
-    position:absolute;
-    width:20px;
-    height:20px;
-    transform:rotate(45deg);
-    opacity:0.85;
-    will-change: transform, opacity;
-    user-select:none;
-    pointer-events:none;
-    text-shadow: 0 6px 18px rgba(0,0,0,0.25);
-  }
-  .heart::before, .heart::after {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    background: currentColor;
-    border-radius: 50%;
-  }
-  .heart::before { top: -50%; left: 0; }
-  .heart::after  { left: 50%; top: 0; }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 980px;
+      min-height: 420px;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 60px rgba(0,0,0,0.6);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.04);
+    }
 
-  /* love message area */
-  #loveArea{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    bottom:18%;
-    z-index:5;
-    width:86%;
-    max-width:760px;
-    text-align:center;
-    color:var(--soft);
-    pointer-events:none;
-  }
-  #loveText{
-    display:inline-block;
-    font-family:'Great Vibes',cursive;
-    font-size:clamp(20px,3.4vw,30px);
-    line-height:1.25;
-    color:#fff;
-    text-shadow: 0 10px 30px rgba(80,0,40,0.18);
-    opacity:0;
-    transition:opacity .5s ease;
-    white-space:pre-wrap;
-  }
+    .greeting {
+      padding: 28px 22px 8px;
+      text-align: center;
+      color: var(--soft);
+    }
+    .greeting .glow-title {
+      margin: 0;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(28px,6vw,56px);
+      text-shadow: 0 0 10px rgba(255,105,180,0.8),
+                   0 0 20px rgba(255,105,180,0.6),
+                   0 0 30px rgba(255,182,193,0.4);
+      animation: glowPulse 3.5s ease-in-out infinite;
+    }
+    @keyframes glowPulse {
+      0% {
+        text-shadow: 0 0 6px rgba(255,105,180,0.6),
+                     0 0 16px rgba(255,105,180,0.4),
+                     0 0 26px rgba(255,182,193,0.2);
+        transform: scale(1);
+      }
+      50% {
+        text-shadow: 0 0 12px rgba(255,105,180,1),
+                     0 0 30px rgba(255,182,193,0.8),
+                     0 0 45px rgba(255,105,180,0.6);
+        transform: scale(1.04);
+      }
+      100% {
+        text-shadow: 0 0 6px rgba(255,105,180,0.6),
+                     0 0 16px rgba(255,105,180,0.4),
+                     0 0 26px rgba(255,182,193,0.2);
+        transform: scale(1);
+      }
+    }
+    .greeting .fade-subtitle {
+      margin-top: 8px;
+      font-size: clamp(14px,2.2vw,18px);
+      color: rgba(255,223,230,0.95);
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInSubtitle 1.8s ease forwards;
+      animation-delay: 1.8s;
+    }
+    @keyframes fadeInSubtitle {
+      0% {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
 
-  /* controls */
-  .controls{
-    position:absolute;
-    left:50%;
-    transform:translateX(-50%);
-    bottom:6%;
-    z-index:6;
-    display:flex;
-    gap:12px;
-    align-items:center;
-    justify-content:center;
-  }
-  .btn{
-    background: linear-gradient(90deg,var(--accent),#ffb86b);
-    color:#081020;
-    padding:10px 18px;
-    border-radius:999px;
-    border:none;
-    font-weight:700;
-    cursor:pointer;
-    box-shadow:0 8px 24px rgba(0,0,0,0.45);
-    backdrop-filter: blur(2px);
-  }
-  .hint {
-    color:rgba(255,255,255,0.8);
-    font-size:13px;
-    opacity:0.9;
-    padding:8px 12px;
-    border-radius:999px;
-    background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
-    border:1px solid rgba(255,255,255,0.03);
-  }
+    .hearts, .confetti, .balloons {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 3;
+    }
+    .heart {
+      position: absolute;
+      width: 20px; height: 20px;
+      transform: rotate(45deg);
+      opacity: 0.85;
+      will-change: transform, opacity;
+      user-select: none;
+      text-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .heart::before, .heart::after {
+      content: "";
+      position: absolute;
+      width: 100%; height: 100%;
+      background: currentColor;
+      border-radius: 50%;
+    }
+    .heart::before { top: -50%; }
+    .heart::after  { left: 50%; top: 0; }
 
-  /* balloons/confetti pieces (small CSS from earlier) */
-  .balloon { position:absolute; bottom:-20vh; width:90px; height:120px; border-radius:60% 60% 50% 50%; display:flex; align-items:center; justify-content:center; overflow:visible; background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); box-shadow:0 8px 28px rgba(0,0,0,0.45); }
-  .balloon .photo { width:78%; height:78%; border-radius:50%; border:4px solid rgba(255,255,255,0.08); background-size:cover; background-position:center; box-shadow: inset 0 -8px 20px rgba(0,0,0,0.25); }
-  .confetti .piece { position:absolute; width:10px; height:14px; border-radius:2px; transform-origin:center; }
+    #loveArea {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 18%;
+      z-index: 5;
+      width: 86%;
+      max-width: 760px;
+      text-align: center;
+      color: var(--soft);
+      pointer-events: none;
+    }
+    #loveText {
+      display: inline-block;
+      font-family: "Great Vibes", cursive;
+      font-size: clamp(20px,3.4vw,30px);
+      color: #fff;
+      opacity: 0;
+      transition: opacity .5s ease;
+      white-space: pre-wrap;
+    }
 
-  /* mobile tweaks */
-  @media (max-width:520px){
-    .card{ border-radius:14px; padding:10px; }
-    #loveText{ font-size:clamp(18px,5vw,24px) }
-    .hint{ font-size:12px; padding:6px 10px}
-  }
-</style>
+    .controls {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      bottom: 6%;
+      z-index: 6;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+    }
+    .btn {
+      background: linear-gradient(90deg, var(--accent), #ffb86b);
+      color: #081020;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: none;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+      backdrop-filter: blur(2px);
+    }
+    .hint {
+      color: rgba(255,255,255,0.8);
+      font-size: 13px;
+      opacity: 0.9;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    .balloon {
+      position: absolute;
+      bottom: -20vh;
+      width: 90px; height: 120px;
+      border-radius: 60% 60% 50% 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+      box-shadow: 0 8px 28px rgba(0,0,0,0.45);
+    }
+    .balloon .photo {
+      width: 78%; height: 78%;
+      border-radius: 50%;
+      border: 4px solid rgba(255,255,255,0.08);
+      background-size: cover;
+      background-position: center;
+      box-shadow: inset 0 -8px 20px rgba(0,0,0,0.25);
+    }
+
+    .confetti .piece {
+      position: absolute;
+      width: 10px; height: 14px;
+      border-radius: 2px;
+      transform-origin: center;
+    }
+
+    @media (max-width:520px) {
+      .card { border-radius: 14px; padding: 10px; }
+      #loveText { font-size: clamp(18px,5vw,24px); }
+      .hint { font-size: 12px; padding: 6px 10px; }
+    }
+
+    /* FOOTER always visible */
+    footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      text-align: center;
+      padding: 8px;
+      font-family: "Poppins", sans-serif;
+      color: rgba(255, 223, 230, 0.9);
+      pointer-events: none;
+      z-index: 20;
+      font-size: 14px;
+    }
+  </style>
 </head>
 <body>
 
-<!-- background gradient + vignette -->
-<div class="bg-gradient" aria-hidden="true"></div>
-<div class="vignette" aria-hidden="true"></div>
-
-<div class="stage">
-  <div class="card" id="card">
-
-    <div class="greeting">
-      <h1>Happy Birthday, Toto Val 💕</h1>
-      <p>Make a wish — this one is for you</p>
-    </div>
-
-    <div class="hearts" id="hearts"></div>
-    <div class="confetti" id="confetti"></div>
-    <div class="balloons" id="balloons"></div>
-
-    <div id="loveArea">
-      <div id="loveText" aria-live="polite"></div>
-    </div>
-
-    <div class="controls">
-      <button class="btn" id="popBtn">Pop Surprise</button>
-      <div class="hint">Tap anywhere to send hearts ✨</div>
-    </div>
-
+  <!-- Loader / splash -->
+  <div id="loader">
+    <div id="countdown">5</div>
+    <div id="greetSplash">🎂💗 Happy Birthday Toto Val 💗🎂</div>
   </div>
-</div>
 
-<!-- background audio (your provided mp3) -->
-<audio id="bgAudio" loop preload="auto">
-  <source src="https://files.catbox.moe/qnvmh3.mp3" type="audio/mpeg">
-  <!-- fallback -->
-</audio>
+  <!-- Main birthday page -->
+  <div id="mainContent">
+    <div class="bg-gradient"></div>
+    <div class="vignette"></div>
 
-<script>
-/* -----------------------
-  Config & assets
-   ----------------------- */
-const photos = [
-  "https://i.imgur.com/U0kI0Od.jpeg",
-  "https://i.imgur.com/K0ZPv8V.jpeg",
-  "https://i.imgur.com/vi9Vw6C.jpeg"
-];
+    <div class="stage">
+      <div class="card" id="card">
+        <div class="greeting">
+          <h1 class="glow-title">🎂💗 Happy Birthday Toto Val 💗🎂</h1>
+          <p class="fade-subtitle">Make a wish — this one is for you</p>
+        </div>
 
-const loveLetter = [
-  "My dearest Toto Val,",
-  "In every quiet moment I find the echo of your laughter; in every dawn I see the warmth of your smile.",
-  "You are the gentle song that steadies my heart and the bright light that paints my days with hope.",
-  "Tonight, I wish you dreams soft as petals, and mornings that bring you closer to all the joy you deserve.",
-  "May we keep writing our story — hand in hand, heart with heart.",
-  "Happy Birthday, my love. Forever yours. 💖"
-];
+        <div class="hearts" id="hearts"></div>
+        <div class="confetti" id="confetti"></div>
+        <div class="balloons" id="balloons"></div>
 
-/* -----------------------
-  Elements
-   ----------------------- */
-const heartsLayer = document.getElementById('hearts');
-const balloonsLayer = document.getElementById('balloons');
-const confettiLayer = document.getElementById('confetti');
-const popBtn = document.getElementById('popBtn');
-const loveText = document.getElementById('loveText');
-const bgAudio = document.getElementById('bgAudio');
-const card = document.getElementById('card');
+        <div id="loveArea">
+          <div id="loveText"></div>
+        </div>
 
-/* -----------------------
-  Audio autoplay note:
-  Most browsers block autoplay with sound until user interacts.
-  We'll attempt to play; if it's blocked, the user can tap anywhere to start audio.
- ----------------------- */
-function tryPlayAudio(){
-  bgAudio.play().catch(()=>{/* will start on user gesture */});
-}
-tryPlayAudio();
+        <div class="controls">
+          <button class="btn" id="popBtn">Pop Surprise</button>
+          <div class="hint">Tap anywhere to send hearts ✨</div>
+        </div>
+      </div>
+    </div>
 
-/* -----------------------
-  Hearts: always drifting + spawn extra on click
-   ----------------------- */
-function spawnDriftingHeart() {
-  const h = document.createElement('div');
-  h.className = 'heart';
-  // random size and color
-  const size = Math.round(Math.random() * 18) + 12; // 12-30px
-  h.style.width = size + 'px';
-  h.style.height = size + 'px';
-  // random pink/purple tone
-  const colors = ['#ff7fb3','#ff6b81','#ffb0d0','#ffc8e3','#ff9bb2'];
-  h.style.color = colors[Math.floor(Math.random()*colors.length)];
-  // start position
-  h.style.left = (Math.random()*95) + '%';
-  h.style.bottom = '-10%';
-  heartsLayer.appendChild(h);
+    <audio id="bgAudio">
+      <source src="https://files.catbox.moe/qnvmh3.mp3" type="audio/mpeg">
+    </audio>
+  </div>
 
-  // animate using transforms (JS RAF for smoothness & random drift)
-  const duration = (Math.random()*8) + 10; // 10-18s
-  const start = performance.now();
-  const startLeft = parseFloat(h.style.left);
-  const drift = (Math.random()*20) - 10; // -10% .. +10% drift
-  function step(now){
-    const t = (now - start) / (duration*1000);
-    if(t >= 1){
-      h.remove();
-      return;
-    }
-    // vertical progress and horizontal slight drift
-    const progressY = t * 100; // percent of travel
-    const curLeft = startLeft + drift * t;
-    h.style.transform = `translate3d(${0}px, -${progressY}vh, 0)`;
-    h.style.left = curLeft + '%';
-    h.style.opacity = String(1 - (t*0.85));
-    requestAnimationFrame(step);
-  }
-  requestAnimationFrame(step);
-}
+  <footer>Made with love by Nyams ❤️</footer>
 
-// continuously spawn gentle hearts
-setInterval(spawnDriftingHeart, 900);
+  <script>
+    // LOADER logic
+    const loader = document.getElementById('loader');
+    const countdownEl = document.getElementById('countdown');
+    const greetSplash = document.getElementById('greetSplash');
+    const mainContent = document.getElementById('mainContent');
 
-/* spawn hearts at a specific x,y (for clicks/taps) */
-function spawnClickHearts(clientX, clientY, count=6) {
-  const rect = card.getBoundingClientRect();
-  for(let i=0;i<count;i++){
-    const h = document.createElement('div');
-    h.className = 'heart';
-    const size = Math.round(Math.random() * 18) + 10;
-    h.style.width = size + 'px';
-    h.style.height = size + 'px';
-    const colors = ['#ff7fb3','#ff6b81','#ffd1e0','#ffc8e3'];
-    h.style.color = colors[Math.floor(Math.random()*colors.length)];
-    // position relative to card
-    const x = ((clientX - rect.left) / rect.width) * 100;
-    const y = ((clientY - rect.top) / rect.height) * 100;
-    h.style.left = x + '%';
-    h.style.bottom = (100 - y) + '%';
-    heartsLayer.appendChild(h);
-
-    // animate outward & up
-    const angle = (Math.random()*Math.PI*2);
-    const distance = 6 + Math.random()*22; // in vh
-    const duration = 1200 + Math.random()*1400;
-    const start = performance.now();
-    function step(now){
-      const t = (now - start) / duration;
-      if(t >= 1){ h.remove(); return; }
-      const dx = Math.cos(angle) * distance * t;
-      const dy = (t * 40) + (Math.random()*6);
-      h.style.transform = `translate3d(${dx}vh, -${dy}vh, 0) rotate(${t*360}deg)`;
-      h.style.opacity = String(1 - t);
-      requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-}
-
-/* click/tap handler: spawn extra hearts + attempt to play audio if paused */
-document.addEventListener('click', (e)=>{
-  // allow clicks only inside the card area to spawn hearts
-  const rect = card.getBoundingClientRect();
-  if(e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom){
-    spawnClickHearts(e.clientX, e.clientY, 8);
-    tryPlayAudio();
-  }
-});
-
-/* -----------------------
-  Balloons & confetti (kept from earlier)
-  minimal spawn logic
- ----------------------- */
-function rand(min,max){ return Math.random()*(max-min)+min; }
-function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
-
-function createBalloon(){
-  const b = document.createElement('div');
-  b.className = 'balloon';
-  const size = rand(64,110);
-  b.style.width = size + 'px';
-  b.style.height = Math.round(size*1.25) + 'px';
-  b.style.left = rand(6,92) + '%';
-  const p = document.createElement('div');
-  p.className = 'photo';
-  p.style.backgroundImage = `url(${pick(photos)})`;
-  b.appendChild(p);
-  balloonsLayer.appendChild(b);
-  const duration = rand(8000,18000);
-  b.animate([
-    { transform: 'translateY(0) rotate(0deg)', opacity:1 },
-    { transform: `translateY(-120vh) rotate(${(rand(-20,20))}deg)`, opacity:0.95 }
-  ], { duration, easing:'linear' });
-  setTimeout(()=> b.remove(), duration+300);
-}
-setInterval(()=> { if(Math.random()<0.6) createBalloon(); }, 2200);
-for(let i=0;i<6;i++) setTimeout(createBalloon, i*350);
-
-/* confetti pieces */
-function createConfettiPiece(){
-  const el = document.createElement('div');
-  el.className = 'piece';
-  el.style.left = rand(2,98)+'%';
-  el.style.top = rand(-15,10)+'vh';
-  el.style.width = rand(6,12)+'px';
-  el.style.height = rand(8,18)+'px';
-  el.style.background = pick(['#ff6b81','#ffd166','#8bd3ff','#c7f9cc','#ffb86b']);
-  confettiLayer.appendChild(el);
-  const dur = rand(2500,7200);
-  el.animate([
-    { transform:'translateY(0) rotate(0deg)', opacity:1 },
-    { transform:`translateY(120vh) rotate(${360+rand(0,360)}deg)`, opacity:0.95 }
-  ], { duration: dur, easing:'linear' });
-  setTimeout(()=> el.remove(), dur+200);
-}
-setInterval(()=> { for(let i=0;i<3;i++) createConfettiPiece(); }, 2200);
-
-/* -----------------------
-  Typing effect for the love letter (looping)
-   - starts when Pop Surprise clicked
-------------------------*/
-let typingActive = false;
-function typeLoop(lines, container, charSpeed=46, linePause=700, loopPause=4500){
-  let lineIndex = 0;
-  let charIndex = 0;
-  container.style.opacity = 1;
-
-  function typeStep(){
-    if(!typingActive) return; // stop if user toggles
-    if(lineIndex < lines.length){
-      const fullPrev = lines.slice(0, lineIndex).join('\n');
-      container.innerText = fullPrev + (lineIndex ? '\n' : '') + lines[lineIndex].slice(0, charIndex);
-      charIndex++;
-      if(charIndex > lines[lineIndex].length){
-        // move to next line
-        charIndex = 0;
-        lineIndex++;
-        setTimeout(typeStep, linePause);
+    let count = 5;
+    const countdownTimer = setInterval(() => {
+      count--;
+      if (count > 0) {
+        countdownEl.textContent = count;
       } else {
-        setTimeout(typeStep, charSpeed + Math.round(Math.random()*10));
+        clearInterval(countdownTimer);
+        countdownEl.style.display = 'none';
+        greetSplash.classList.add('show');
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          loader.style.transition = 'opacity 1s ease';
+          setTimeout(() => {
+            loader.remove();
+            mainContent.style.display = 'block';
+            document.body.style.overflow = 'auto';
+            startMain();
+          }, 1000);
+        }, 2000);
       }
-    } else {
-      // finished all lines — pause, then restart typing loop
-      setTimeout(()=>{
-        if(!typingActive) return;
-        container.innerText = ''; lineIndex = 0; charIndex = 0;
-        setTimeout(typeStep, 300);
-      }, loopPause);
+    }, 1000);
+
+    // MAIN logic
+    function startMain() {
+      const photos = [
+        "https://i.imgur.com/U0kI0Od.jpeg",
+        "https://i.imgur.com/K0ZPv8V.jpeg",
+        "https://i.imgur.com/vi9Vw6C.jpeg"
+      ];
+      const loveLetter = [
+        "My dearest Toto Val,",
+        "In every quiet moment I find the echo of your laughter; in every dawn I see the warmth of your smile.",
+        "You are the gentle song that steadies my heart and the bright light that paints my days with hope.",
+        "Tonight, I wish you dreams soft as petals, and mornings that bring you closer to all the joy you deserve.",
+        "May we keep writing our story — hand in hand, heart with heart.",
+        "Happy Birthday, my love. Forever yours. 💖"
+      ];
+
+      const heartsLayer = document.getElementById('hearts');
+      const balloonsLayer = document.getElementById('balloons');
+      const confettiLayer = document.getElementById('confetti');
+      const popBtn = document.getElementById('popBtn');
+      const loveText = document.getElementById('loveText');
+      const bgAudio = document.getElementById('bgAudio');
+      const card = document.getElementById('card');
+
+      // Play audio (once, no loop)
+      bgAudio.loop = false;
+      bgAudio.play().catch(() => {}); 
+
+      // After audio ends, show closing UI
+      bgAudio.addEventListener('ended', () => {
+        showClosingUI();
+      });
+
+      // Spawn drifting hearts
+      function spawnDriftingHeart() {
+        const h = document.createElement('div');
+        h.className = 'heart';
+        const size = Math.round(Math.random()*18) + 12;
+        h.style.width = size + 'px';
+        h.style.height = size + 'px';
+        const colors = ['#ff7fb3','#ff6b81','#ffb0d0','#ffc8e3','#ff9bb2'];
+        h.style.color = colors[Math.floor(Math.random()*colors.length)];
+        h.style.left = (Math.random()*95) + '%';
+        h.style.bottom = '-10%';
+        heartsLayer.appendChild(h);
+
+        const duration = (Math.random()*8) + 10;
+        const start = performance.now();
+        const startLeft = parseFloat(h.style.left);
+        const drift = (Math.random()*20) - 10;
+
+        function step(now) {
+          const t = (now - start) / (duration * 1000);
+          if (t >= 1) {
+            h.remove();
+            return;
+          }
+          const progressY = t * 100;
+          const curLeft = startLeft + drift * t;
+          h.style.transform = `translate3d(0, -${progressY}vh, 0)`;
+          h.style.left = curLeft + '%';
+          h.style.opacity = String(1 - (t * 0.85));
+          requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+      setInterval(spawnDriftingHeart, 900);
+
+      // Spawn hearts on click
+      function spawnClickHearts(x, y, count=6) {
+        const rect = card.getBoundingClientRect();
+        for (let i = 0; i < count; i++) {
+          const h = document.createElement('div');
+          h.className = 'heart';
+          const size = Math.round(Math.random()*18) + 10;
+          h.style.width = size + 'px';
+          h.style.height = size + 'px';
+          const colors = ['#ff7fb3','#ff6b81','#ffd1e0','#ffc8e3'];
+          h.style.color = colors[Math.floor(Math.random()*colors.length)];
+          const relX = ((x - rect.left) / rect.width) * 100;
+          const relY = ((y - rect.top) / rect.height) * 100;
+          h.style.left = relX + '%';
+          h.style.bottom = (100 - relY) + '%';
+          heartsLayer.appendChild(h);
+
+          const angle = (Math.random()*Math.PI*2);
+          const distance = 6 + Math.random()*22;
+          const duration = 1200 + Math.random()*1400;
+          const start = performance.now();
+
+          function step(now) {
+            const t = (now - start) / duration;
+            if (t >= 1) {
+              h.remove();
+              return;
+            }
+            const dx = Math.cos(angle) * distance * t;
+            const dy = (t * 40) + (Math.random()*6);
+            h.style.transform = `translate3d(${dx}vh, -${dy}vh, 0) rotate(${t*360}deg)`;
+            h.style.opacity = String(1 - t);
+            requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        }
+      }
+      document.addEventListener('click', (e) => {
+        const rect = card.getBoundingClientRect();
+        if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+          spawnClickHearts(e.clientX, e.clientY, 8);
+          bgAudio.play().catch(() => {});
+        }
+      });
+
+      // Balloons & confetti
+      function rand(min, max) { return Math.random()*(max-min) + min; }
+      function pick(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+
+      function createBalloon() {
+        const b = document.createElement('div');
+        b.className = 'balloon';
+        const size = rand(64,110);
+        b.style.width = size + 'px';
+        b.style.height = Math.round(size * 1.25) + 'px';
+        b.style.left = rand(6,92) + '%';
+        const p = document.createElement('div');
+        p.className = 'photo';
+        p.style.backgroundImage = `url(${pick(photos)})`;
+        b.appendChild(p);
+        balloonsLayer.appendChild(b);
+        const duration = rand(8000,18000);
+        b.animate([
+          { transform: 'translateY(0)', opacity: 1 },
+          { transform: 'translateY(-120vh)', opacity: 0.95 }
+        ], { duration, easing: 'linear' });
+        setTimeout(() => b.remove(), duration + 300);
+      }
+      setInterval(() => { if (Math.random() < 0.6) createBalloon(); }, 2200);
+      for (let i = 0; i < 6; i++) { setTimeout(createBalloon, i * 350); }
+
+      function createConfettiPiece() {
+        const el = document.createElement('div');
+        el.className = 'piece';
+        el.style.left = rand(2,98) + '%';
+        el.style.top = rand(-15,10) + 'vh';
+        el.style.width = rand(6,12) + 'px';
+        el.style.height = rand(8,18) + 'px';
+        el.style.background = pick(['#ff6b81','#ffd166','#8bd3ff','#c7f9cc','#ffb86b']);
+        confettiLayer.appendChild(el);
+        const dur = rand(2500,7200);
+        el.animate([
+          { transform: 'translateY(0)', opacity: 1 },
+          { transform: `translateY(120vh) rotate(${360 + rand(0,360)}deg)`, opacity: 0.95 }
+        ], { duration: dur, easing: 'linear' });
+        setTimeout(() => el.remove(), dur + 200);
+      }
+      setInterval(() => { for (let i = 0; i < 3; i++) createConfettiPiece(); }, 2200);
+
+      // Typing effect
+      let typingActive = false;
+      function typeLoop(lines, container, charSpeed = 46, linePause = 700, loopPause = 4500) {
+        let lineIndex = 0, charIndex = 0;
+        container.style.opacity = 1;
+        function step() {
+          if (!typingActive) return;
+          if (lineIndex < lines.length) {
+            const fullPrev = lines.slice(0, lineIndex).join('\n');
+            container.innerText = fullPrev + (lineIndex ? '\n' : '') + lines[lineIndex].slice(0, charIndex);
+            charIndex++;
+            if (charIndex > lines[lineIndex].length) {
+              charIndex = 0;
+              lineIndex++;
+              setTimeout(step, linePause);
+            } else {
+              setTimeout(step, charSpeed + Math.round(Math.random()*10));
+            }
+          } else {
+            setTimeout(() => {
+              if (!typingActive) return;
+              container.innerText = '';
+              lineIndex = 0; charIndex = 0;
+              setTimeout(step, 300);
+            }, loopPause);
+          }
+        }
+        step();
+      }
+
+      popBtn.addEventListener('click', () => {
+        if (!typingActive) {
+          typingActive = true;
+          bgAudio.play().catch(() => {});
+          for (let i = 0; i < 40; i++) setTimeout(() => createConfettiPiece(), i * 10);
+          spawnClickHearts(window.innerWidth/2, window.innerHeight/2, 18);
+          typeLoop(loveLetter, loveText);
+        } else {
+          for (let i = 0; i < 18; i++) setTimeout(() => createConfettiPiece(), i * 20);
+          spawnClickHearts(window.innerWidth/2, window.innerHeight/2, 12);
+        }
+        // also show the loveText container
+        loveText.style.opacity = 1;
+      });
+
+      // Closing UI: show same message (loveLetter) when song ends
+      function showClosingUI() {
+        // hide mainContent
+        mainContent.style.transition = 'opacity 1s ease';
+        mainContent.style.opacity = '0';
+        setTimeout(() => {
+          mainContent.style.display = 'none';
+
+          // create a full-screen overlay for closing message
+          const closeDiv = document.createElement('div');
+          closeDiv.style.position = 'fixed';
+          closeDiv.style.inset = '0';
+          closeDiv.style.background = 'var(--bg)';
+          closeDiv.style.display = 'flex';
+          closeDiv.style.justifyContent = 'center';
+          closeDiv.style.alignItems = 'center';
+          closeDiv.style.flexDirection = 'column';
+          closeDiv.style.color = '#fff';
+          closeDiv.style.zIndex = '9999';
+          document.body.appendChild(closeDiv);
+
+          // typed closing message
+          const msgContainer = document.createElement('div');
+          msgContainer.style.fontFamily = '"Great Vibes", cursive';
+          msgContainer.style.fontSize = 'clamp(20px,4vw,36px)';
+          msgContainer.style.textAlign = 'center';
+          msgContainer.style.whiteSpace = 'pre-wrap';
+          msgContainer.style.opacity = '0';
+          closeDiv.appendChild(msgContainer);
+
+          // fade in container
+          setTimeout(() => { msgContainer.style.opacity = '1'; }, 300);
+
+          // type same loveLetter lines
+          let idx = 0, ch = 0;
+          function stepClose() {
+            if (idx < loveLetter.length) {
+              const prev = loveLetter.slice(0, idx).join('\n');
+              msgContainer.innerText = prev + (idx ? '\n' : '') + loveLetter[idx].slice(0, ch);
+              ch++;
+              if (ch > loveLetter[idx].length) {
+                ch = 0;
+                idx++;
+                setTimeout(stepClose, 700);
+              } else {
+                setTimeout(stepClose, 46 + Math.round(Math.random() * 10));
+              }
+            }
+          }
+          // start after short delay
+          setTimeout(stepClose, 500);
+
+        }, 1000);
+      }
     }
-  }
-  typeStep();
-}
-
-popBtn.addEventListener('click', ()=>{
-  if(!typingActive){
-    typingActive = true;
-    // try to play audio
-    tryPlayAudio();
-    // big confetti burst & hearts
-    for(let i=0;i<40;i++) setTimeout(()=> createConfettiPiece(), i*10);
-    spawnClickHearts(window.innerWidth/2, window.innerHeight/2, 18);
-    // start typing the love letter
-    typeLoop(loveLetter, loveText, 46, 720, 5200);
-  } else {
-    // if already active, do a sweet burst again
-    for(let i=0;i<18;i++) setTimeout(()=> createConfettiPiece(), i*20);
-    spawnClickHearts(window.innerWidth/2, window.innerHeight/2, 12);
-  }
-});
-
-/* ensure audio will play on mobile after initial user gesture */
-document.addEventListener('touchstart', tryPlayAudio, {passive:true});
-document.addEventListener('click', tryPlayAudio, {passive:true});
-
-</script>
+  </script>
 </body>
 </html>
